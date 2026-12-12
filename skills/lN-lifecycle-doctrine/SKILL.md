@@ -6,6 +6,8 @@ allowed-tools:
 version: 1.2.0
 ---
 
+> **Retired executors (pfeff/agent-os#356):** the L1/L2 supervision stack that applied this doctrine (`l1-supervisor`, `l2-supervisor`, the `l1-supervise`/`l2-supervise` launchers, durable-driver) and goal-tree node dispatch were retired. Nothing loads this doctrine at tick time any more; it is kept as reference.
+
 # lN-lifecycle-doctrine — shared child-session lifecycle doctrine
 
 This skill is a doctrine-only reference. It defines child-session

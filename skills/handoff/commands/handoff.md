@@ -24,4 +24,4 @@ This command invokes the `handoff` skill (same plugin). Load it and route on `$A
 
 - Run `/clear` or `/compact` itself — `write` reminds you to review the doc, then you reset manually.
 - Auto-act after `rehydrate` — it re-grounds and hands control back.
-- Capture knowledge to Obsidian or emit metrics — that is `/finish` and the chief-of-staff End-of-Session Capture. A handoff is ephemeral session state, not durable knowledge.
+- Capture knowledge to Obsidian or emit metrics — that is the chief-of-staff End-of-Session Capture. A handoff is ephemeral session state, not durable knowledge.

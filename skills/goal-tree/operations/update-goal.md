@@ -150,6 +150,6 @@ The coordinator automatically propagates parent status — if A's other children
 
 ## Integration Points
 
-- **Called by**: execute-tree (after dispatch), resume-project (reset in_progress)
+- **Called by**: operators and status tooling updating node status
 - **Depends on**: `ac_node_query` and `ac_node_update` MCP tools (agent-coordinator MCP server), COORDINATOR_TOKEN
 - **Reference**: `references/node-lifecycle.md` for transition rules

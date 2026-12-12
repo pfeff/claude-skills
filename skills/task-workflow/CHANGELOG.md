@@ -10,6 +10,13 @@ All notable changes to the **task-workflow** skill will be documented in this fi
 
 **Reasoning**: Cursor Agents Window `+` with Default Environment = New Worktree checks out at `~/.cursor/worktrees/`, which has no task-workflow `DESIGN.md`. The wrapper and operation previously aborted with "Not in a valid workspace", and close instructions sent the operator to `/close-workspace`, which rejects those trees.
 
+## [2.0.0] - 2026-12-12
+
+### Removed
+- The task-workspace lifecycle operations: create-task, workspace-setup, workspace-from-issue, init-workspace, open-workspace, list-workspaces, next-task, start-task, auto-advance, resume, resume-status and finish, with the Commands table, USAGE_GUIDE.md, examples.md and PACKAGE_SUMMARY.md.
+
+**Reasoning**: pfeff/agent-os#356. No workspace was created and no goal-tree node dispatched after October 2026; current work runs through cloud Claude threads, the factory kit and review jobs, which record results on the PR. The dotfiles wrappers were already removed, but this skill still answered `/init-workspace` and `/finish`, ran auto-advance, sent the user to `/finish`, and asked the compound and lessons questions. Kept: fan-out, dispatch-task, subagent-dispatch, validate-implementation, dependency-graph, falsification-check, close-workspace, archive-workspace, session-review and the scripts.
+
 ## [1.9.0] - 2026-07-16
 
 ### Added

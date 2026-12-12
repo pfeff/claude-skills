@@ -101,7 +101,6 @@ aws ec2 describe-instances \
 ## Integration Points
 
 - **Caller operations** (consult this step at synthesis time):
-  - `skills/task-workflow/operations/finish.md` — when drafting PR description / knowledge-capture notes
   - `skills/planning-workflow/operations/problem-validation.md` — when documenting current workflow / pain (infra state claims)
   - Any incident / RCA / lessons-learned authoring flow that produces written claims
 - **Related references**:

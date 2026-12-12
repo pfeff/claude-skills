@@ -1,6 +1,6 @@
 # Error Classification Reference
 
-Classifies errors as **transient** (retry with backoff) or **permanent** (escalate immediately). Used by auto-advance and validate-implementation operations to decide retry strategy.
+Classifies errors as **transient** (retry with backoff) or **permanent** (escalate immediately). Used by the validate-implementation operation to decide retry strategy.
 
 ## Classification Rules
 

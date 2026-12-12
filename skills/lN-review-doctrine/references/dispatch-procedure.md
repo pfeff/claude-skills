@@ -1,7 +1,7 @@
 # Event-triggered review dispatch (from PR creation)
 
-Consumed by the two PR-completion entry points — `commands/gh-pr-create.md`
-(dotfiles) and `task-workflow/operations/finish.md` (this plugin) — so a
+Consumed by the PR-completion entry point `commands/gh-pr-create.md`
+(dotfiles), so a
 newly-opened (or newly-updated) PR gets the depth-rule-proportionate review
 chain dispatched immediately, instead of waiting for a manual `/review` or
 an L1/L2 supervisor's next tick to notice `pr-open` (see
@@ -127,5 +127,3 @@ unresolved until a later session.
   produces.
 - `commands/gh-pr-create.md` (dotfiles) — invokes this procedure at PR
   creation (Step 9).
-- `task-workflow/operations/finish.md` — invokes this procedure for the
-  already-open-PR branch of the PR phase (step 4b).

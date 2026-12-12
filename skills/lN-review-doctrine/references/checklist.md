@@ -384,9 +384,8 @@ judgment, and it lives here.
 
 A legacy L1 review — `goal-tree/operations/l1-review.md` — once emitted
 `APPROVE` / `REJECT` / `ESCALATE` from its own rubric. That review schema is
-**deprecated**: the goal-tree operation no longer judges PRs; it is retained only as a
-post-`CLEAN` *merge action* (merge / agent-coordinator deploy / coordinator update),
-and `goal-tree/operations/execute-tree.md` now invokes `/l1-review` for the judgment.
+**deprecated**: the goal-tree operation and its execute-tree caller were later retired with goal-tree
+node dispatch (pfeff/agent-os#356).
 The former vocabulary maps onto this doctrine's verdicts:
 
 | Deprecated verdict | Doctrine verdict |

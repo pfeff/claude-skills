@@ -182,4 +182,4 @@ User: /close-workspace 94 --no-archive
 - **Workspace structure**: `~/src/work/<epic>/<task-id>-<slug>/`
 - **Archive structure**: `~/src/work/.archive/<epic>/<task-id>-<slug>.tar.gz`
 - **DESIGN.md format**: First line `# TASK-ID: Headline`
-- **Re-hydration**: Archive can be restored via `/open-workspace`
+- **Re-hydration**: Restore an archive with `tar -xzf <archive> -C <dir>`

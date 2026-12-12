@@ -78,6 +78,6 @@ Is the control loop a prerequisite for MVP work, or should they run in parallel?
 
 ## Integration Points
 
-- **Called by**: `/orient` command, or as step in `/resume-project` preamble
+- **Called by**: `/orient` command
 - **Calls**: Read (strategic meta-repo docs), `coord tree show`
 - **May lead to**: Tree restructuring, doc refinement, or Decide phase

@@ -47,7 +47,7 @@ Queries a GitHub project board or Jira and presents candidates for the user to s
 
 **Implementation**: Load `operations/github-backend.md` (GitHub) or `operations/jira-backend.md` (Jira) for detailed steps.
 
-**Quick summary**: Detects backend (GitHub or Jira) from workspace context, fetches items filtered by status/sprint, ranks candidates, presents for selection, outputs issue reference for `/create-workspace`.
+**Quick summary**: Detects backend (GitHub or Jira) from workspace context, fetches items filtered by status/sprint, ranks candidates, presents for selection, outputs the selected issue reference.
 
 ## Backend Detection
 

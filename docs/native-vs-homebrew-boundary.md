@@ -1,5 +1,7 @@
 # Native ↔ Homebrew Boundary — Routing Rules for Skill Authors
 
+> **Note (pfeff/agent-os#356):** task-workflow auto-advance and finish, goal-tree node dispatch, ralph-wiggum, `dispatch-container.sh` and the L1/L2 supervisor roles were retired. Rows below that cite them are history.
+
 Author-facing guidance for deciding **when to reach for a native Claude Code
 primitive vs. the homebrew orchestration backbone** when writing or evolving a
 skill in this repo.

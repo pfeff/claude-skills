@@ -17,9 +17,8 @@ from the plugin.
 A wrapper command (a thin `commands/<name>.md` kept in a personal dotfiles repo,
 outside this plugin) is justified **only** when it does something the public,
 host-agnostic plugin cannot — e.g. writing to a local notes vault, integrating a
-host-only staff/assistant flow, or applying a per-machine tweak. The `/finish`
-command is the model for a *justified* wrapper: it exists because it fires
-host-specific hooks.
+host-only staff/assistant flow, or applying a per-machine tweak. A *justified*
+wrapper exists because it fires host-specific hooks.
 
 **Do not** add a wrapper that merely forwards `$ARGUMENTS` to the in-plugin
 command with no host-specific logic. A pass-through wrapper adds nothing and
@@ -27,7 +26,7 @@ splits one capability across two repos.
 
 **The precedent check.** Before copying any existing command as a template, read
 *why* that precedent is shaped the way it is and ask: **does that rationale apply
-here?** A wrapper justified by host hooks (`/finish`) is not a reason to wrap a
+here?** A wrapper justified by host hooks is not a reason to wrap a
 command that has no host hooks. Pick the *minimal correct* template, not the most
 visible one.
 

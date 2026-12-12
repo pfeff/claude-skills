@@ -47,7 +47,7 @@ These patterns can be replaced with simpler alternatives.
 
 ### S-1: Coordinator ID Extraction (repeated pattern)
 
-**Location**: `goal-tree/operations/start-project.md`, `dispatch-node.md`, `update-goal.md`
+**Location**: `goal-tree/operations/update-goal.md`
 **Current pattern**:
 ```bash
 TREE_ID=$(coord tree create --title "..." | jq -r '.data.id')
@@ -59,7 +59,7 @@ NODE_DB_ID=$(coord node create ... | jq -r '.data.id')
 
 ### S-2: Coordinator Node Filtering with jq
 
-**Location**: `goal-tree/operations/update-goal.md`, `dispatch-node.md`
+**Location**: `goal-tree/operations/update-goal.md`
 **Current pattern**:
 ```bash
 coord tree show $TREE_ID | jq ".data.nodes[] | select(.node_id == \"$NODE_ID\")"

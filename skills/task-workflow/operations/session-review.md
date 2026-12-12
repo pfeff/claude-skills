@@ -4,7 +4,7 @@ Reviews FEEDBACK.md files from completed workspaces and triages entries into act
 
 ## When to Run
 
-- After `/close-workspace` or `/finish` completes a task workspace
+- After `/close-workspace` closes a task workspace
 - During sprint review or periodic maintenance
 - When multiple workspaces have accumulated FEEDBACK.md entries
 

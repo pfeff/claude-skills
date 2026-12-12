@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Engineering skills for Claude Code: task orchestration, goal trees, git workflows, TDD, Diataxis documentation, CI feedback loops, knowledge capture, sprint planning, code review, and structured planning workflows",
-    "version": "2.15.0"
+    "version": "3.0.0"
   },
   "plugins": [
     {
@@ -33,8 +33,6 @@
         "./skills/kb-core",
         "./skills/kb-lessons-bridge",
         "./skills/kb-lint",
-        "./skills/l1-supervisor",
-        "./skills/l2-supervisor",
         "./skills/lessons-learned",
         "./skills/lN-lifecycle-doctrine",
         "./skills/lN-review-doctrine",
@@ -45,7 +43,6 @@
         "./skills/planning-workflow",
         "./skills/pr-review-fanout",
         "./skills/pull-task",
-        "./skills/ralph-wiggum",
         "./skills/review",
         "./skills/root-cause-depth",
         "./skills/scan-document",
