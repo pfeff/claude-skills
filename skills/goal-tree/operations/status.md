@@ -78,4 +78,4 @@ Sprint 3 measurement is overdue. Want to run it, or deprioritize?
 
 - **Called by**: `/status` command
 - **Calls**: `ac_node_query` MCP tool, Read (strategic meta-repo docs)
-- **Does not call**: execute-tree, dispatch-node
+- **Does not call**: any dispatch operation (retired)

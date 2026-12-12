@@ -1,5 +1,7 @@
 # Layer Model Reference
 
+> **Retired dispatch (pfeff/agent-os#356):** the operations that dispatched leaf nodes to task workspaces and drove the L1 loop (execute-tree, dispatch-node, select-ready, next-cycle, start/resume/close-project, synthesize) are deleted. This reference still describes tree structure and status rules; mentions of the dispatch loop are history.
+
 How goal tree depth maps to the autoresearch layer architecture. The tree encodes layer ownership without requiring schema changes in the coordinator.
 
 ## Platform constraint — what can be a layer
@@ -69,7 +71,6 @@ Depth-0 non-leaf nodes are the primary L1 cycle boundary. Deeper non-leaf nodes 
 - **Owns**: implementation of a single task within a workspace session
 - **Input**: DESIGN.md spec with acceptance criteria
 - **Output**: PR (code changes), commit hashes, task-workflow artifacts
-- **Follows**: task-workflow (init-workspace → plan → implement → test → finish)
 - **Does not**: evaluate its own quality (L1 does that), dispatch other tasks, modify the tree
 
 ## Deriving Layer from Coordinator Data
@@ -113,18 +114,6 @@ Depth 3:        D.3.7 (L0 task) — "Add MCP server to AC"
 ```
 
 The number of intermediate L1 levels varies by how much decomposition the work requires. The convention accommodates this naturally.
-
-## Implications for Operations
-
-| Operation | Layer Relevance |
-|-----------|----------------|
-| `execute-tree` | Operates as L1 control loop — dispatches L0 leaves, evaluates results, cycles |
-| `dispatch-decision` | Only dispatches leaf nodes (L0). Non-leaf nodes are decomposed, not dispatched |
-| `select-ready` | Returns ready leaf nodes only. Non-leaf readiness is derived from children |
-| `next-cycle` | L1 cycle boundary — observes completed L0 work, orients, proposes new nodes |
-| `start-project` | Creates L2 objective (tree) and initial L1 decomposition (top-level nodes) |
-| `synthesize` | L2 operation — merges all L1/L0 results into integration branch |
-| `spec-driven evaluation` | L1 evaluates L0 output. L2 evaluates L1 cycle outcomes |
 
 ## Standing Rules and Layer Scope
 

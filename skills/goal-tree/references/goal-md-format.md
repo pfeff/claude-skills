@@ -491,4 +491,3 @@ To migrate from GOAL.md to coordinator:
 - **parse-goal.md**: Implements the parsing algorithm
 - **update-goal.md**: Implements atomic updates to GOAL.md
 - **node-lifecycle.md**: Status transition rules apply to `[status: x]` tags
-- **select-ready.md**: Uses parsed tree for ready node selection

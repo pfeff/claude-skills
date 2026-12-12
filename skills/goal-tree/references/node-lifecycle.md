@@ -1,5 +1,7 @@
 # Node Lifecycle Reference
 
+> **Retired dispatch (pfeff/agent-os#356):** the operations that dispatched leaf nodes to task workspaces and drove the L1 loop (execute-tree, dispatch-node, select-ready, next-cycle, start/resume/close-project, synthesize) are deleted. This reference still describes tree structure and status rules; mentions of the dispatch loop are history.
+
 State machine, completion rules, and dependency resolution for goal tree nodes.
 
 ## State Machine
@@ -158,7 +160,7 @@ When stuck detection fires:
 The `skipped_set` is not persisted — it's session-local. On session resume:
 
 1. Skipped nodes remain `[status: skipped]` in GOAL.md
-2. `resume-project` resets them to `[status: pending]`
+2. Resetting them to `[status: pending]` is a manual `update-goal` step
 3. They re-enter the queue and can be retried
 
 ### Permanent Skip
@@ -171,14 +173,10 @@ When multiple nodes execute in parallel (subagents or sub-sessions):
 
 1. **Independent nodes only**: Only nodes with no dependencies between them run in parallel
 2. **GOAL.md updates are sequential**: The root session serializes all GOAL.md writes
-3. **Branch isolation**: Parallel tasks work on separate sub-branches (see `operations/branch-management.md`)
+3. **Branch isolation**: Parallel tasks work on separate sub-branches
 4. **Failure isolation**: One node's failure does not affect independent siblings — they continue
 5. **Result collection**: Root session waits for all parallel dispatches, then updates GOAL.md in batch
 
 ## Integration Points
 
-- **select-ready.md**: Uses ready check algorithm to find dispatchable nodes
 - **update-goal.md**: Applies state transitions and completion rules
-- **execute-tree.md**: Implements the orchestration loop with these lifecycle rules
-- **resume-project.md**: Applies resume reset logic
-- **dispatch-node.md**: Reports results that trigger completion transitions

@@ -1,5 +1,7 @@
 # Reformulation Direction — dispatch-when-ripe (provisional)
 
+> **Retired dispatch (pfeff/agent-os#356):** the operations that dispatched leaf nodes to task workspaces and drove the L1 loop (execute-tree, dispatch-node, select-ready, next-cycle, start/resume/close-project, synthesize) are deleted. This reference still describes tree structure and status rules; mentions of the dispatch loop are history.
+
 > **Status: provisional / direction-setting.** This note records the agreed reformulation *direction*
 > for this skill. It changes **no behavior** — every operation and reference still works exactly as
 > before. It exists so live consumers and future cycles read the new framing before the functional
