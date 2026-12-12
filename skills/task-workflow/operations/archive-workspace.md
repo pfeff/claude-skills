@@ -6,7 +6,7 @@ Archive completed workspaces rather than deleting them, preserving historical co
 steps (`git worktree remove`, `rm -rf`) are exactly the commands `operations/close-workspace.md`
 now prohibits — freehanding them has caused data loss. Do not run manual teardown from this file.
 The concepts below (when to archive, the decision tree, retrieving archived context) still apply;
-for the mechanics, invoke `/close-workspace`, which archives to `~/src/work/.archive/<epic>/<task>.tar.gz`
+for the mechanics, use the close operation (`operations/close-workspace.md`), which archives to `~/src/work/.archive/<epic>/<task>.tar.gz`
 before deleting.
 
 ## When to Use
