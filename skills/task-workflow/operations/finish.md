@@ -331,7 +331,7 @@ The dispatch result is checked in step 6.
 
 > **Synthesis discipline**: Lessons-learned and compound notes record claims about how systems behave. Apply `operations/falsification-check.md` before persisting any infra-state claim into the vault — the note will outlive the session and be retrieved by future agents.
 
-Do not ask routine compound or retrospective questions. Material results (validation, review findings, unfinished work, deferred items) already live on the PR and issue; do not repeat them in a separate note.
+Do not ask routine compound or retrospective questions. Make sure material results (validation, review findings, unfinished work, deferred items, recovery state) are on the PR (body or a comment) or the linked issue, so they survive the workspace; do not repeat them in a separate note. When no PR or issue exists to hold them, put them in the summary and print no close instructions in step 7: the workspace stays until they are recorded.
 
 Capture reusable knowledge only when this session produced some — a solved problem likely to recur (`/claude-skills:compound`) or a lesson with a concrete recommendation (`/claude-skills:lessons-learned`) — and the user's request or existing authorization covers it. If capture would need a new approval, name it once in the summary as an optional follow-up instead of asking.
 
@@ -464,10 +464,10 @@ This mirrors the finish outcome (PR URL, task count) to the coordinator for visi
 
 ### 7. Close Instructions (R6, R9)
 
-**Gate check (R9)**: If no PR URL was captured in step 4 (both creation and lookup failed), warn:
+**Gate check (R9)**: If no PR URL was captured in step 4 (both creation and lookup failed), warn, and print no close instructions: the workspace holds the only copy of results that have no PR or issue yet.
 
 ```
-⚠ No PR was created or found. Create a PR before closing:
+⚠ No PR was created or found. Create a PR (with this session's results) before closing:
   gh pr create --title "<title>" --body "<body>"
 ```
 
@@ -508,7 +508,7 @@ All done! To close this workspace, run from your control session:
 | Compound | Skill failure | Print `/claude-skills:compound` command, continue |
 | Lessons | Skill failure | Print `/claude-skills:lessons-learned` command, continue |
 | Metrics | File write failure | Warn, continue |
-| Close | No PR exists | Warn user to create PR, print close instructions |
+| Close | No PR exists | Warn user to create PR; no close instructions until results are on a PR or issue |
 
 ## Examples
 
@@ -582,22 +582,20 @@ Creating PR... ✗
   PR creation failed. You can create one manually:
     gh pr create --title "feat: add /finish operation" --body "..."
 
-Knowledge capture... ✓
+Results (not yet on a PR or issue):
+  Validation: tests pass; Remaining: wire metrics capture
+
 Capturing metrics... ✓
 
-⚠ No PR was created or found. Create a PR before closing:
+⚠ No PR was created or found. Create a PR (with this session's results) before closing:
   gh pr create --title "<title>" --body "<body>"
 
-To close this workspace, run from your control session:
-
-  /close-workspace
-
-(This must run from outside this tmux session because it removes the worktree.)
+Keep this workspace until those results are on a PR or issue.
 ```
 
 ### Partial failure — PR creation fails (`cursor-worktree`)
 
-Same as above through the `gh pr create` fallback. Close with `/delete-worktree` (or leave the tree); do not print `/close-workspace`.
+Same as above through the `gh pr create` fallback. Keep the tree until the results are on a PR or issue; then close with `/delete-worktree` (or leave the tree). Never print `/close-workspace`.
 
 ## Integration Points
 

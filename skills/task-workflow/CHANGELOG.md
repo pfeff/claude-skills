@@ -7,6 +7,8 @@ All notable changes to the **task-workflow** skill will be documented in this fi
 ### Changed
 - `/finish` no longer asks whether to run `/claude-skills:compound` and `/claude-skills:lessons-learned` on every run. It captures reusable knowledge only when the session produced some and existing authorization covers it, and otherwise names it once as an optional follow-up.
 
+- `/finish` makes sure material results, including recovery state, are on the PR or linked issue before close instructions. With no PR, it keeps them in the summary and prints no close instructions until they are recorded.
+
 **Reasoning**: The two questions interrupted every finish, including sessions with nothing reusable to capture, and their material results already live on the PR and issue.
 
 ### Added
