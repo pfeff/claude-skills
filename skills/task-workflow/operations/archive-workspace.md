@@ -87,5 +87,4 @@ space; treat anything that must outlive the task as vault content, written durin
 
 - `operations/close-workspace.md` - Canonical close mechanics; "Durable Artifacts Check" and
   "MANDATORY: No Manual Teardown"
-- `operations/list-workspaces.md` - List active workspaces
 - `references/workspace-structure.md` - Standard workspace layout

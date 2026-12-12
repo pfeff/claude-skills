@@ -165,9 +165,9 @@ acli jira workitem transition --key <issue_key> --status "In Progress" --yes
 
 If the transition fails due to workflow restrictions, inform the user and continue (non-blocking).
 
-### 9. Output for Workspace Creation
+### 9. Output the Selected Issue
 
-Present the selected issue in a format ready for `/create-workspace`:
+Present the selected issue so the operator can start work on it:
 
 ```
 ## Selected Task
@@ -177,10 +177,10 @@ Present the selected issue in a format ready for `/create-workspace`:
 **Priority**: <priority>
 **Labels**: <labels>
 
-**Next step**: Run `/create-workspace` to set up a workspace for this task, or copy the issue reference above.
+**Next step**: Copy the issue reference above into the session that will do the work.
 ```
 
-The key output is the issue key in `PROJECT-123` format, which `/create-workspace` should recognize.
+The key output is the issue key in `PROJECT-123` format.
 
 ## Error Handling
 

@@ -70,7 +70,7 @@ Creates a solution note at:
 - **Vault Reference template**: `<vault>/Templates/Reference.md` — the note type compound builds on; frontmatter schema is the vault's standard `type`/`area`/`project`/`status`/`date`/`tags` (plus the real, registered `keywords` field). Body sections (Problem, Symptoms, Root Cause, Solution, Prevention) are caller-composed, not template-defined.
 - **Obsidian-notes skill**: `~/.claude/skills/obsidian-notes/SKILL.md` — CLI surface (`create`, `property:set`, `append`) used for the write, plus the non-blocking failure contract.
 - **Host config**: `~/.claude/hosts/<hostname>.md` `## Obsidian` section — vault path, CLI binary.
-- **Retrieval**: QMD hybrid search over the vault — `skills/task-workflow/references/solution-search.md` defines the canonical query protocol used by `init-workspace`, `planning-workflow`, and other read-side callers.
+- **Retrieval**: QMD hybrid search over the vault — `skills/task-workflow/references/solution-search.md` defines the canonical query protocol used by `planning-workflow` and other read-side callers.
 - **Lessons-learned bridge**: Phase 3d of `/claude-skills:lessons-learned` may invoke `/claude-skills:compound` for problems with concrete, reusable fixes.
 
 ## See Also

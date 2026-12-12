@@ -5,15 +5,12 @@ Detailed implementation guide for task workspace management operations.
 ## Table of Contents
 
 1. [Workspace Structure](#workspace-structure)
-2. [Task Creation](#task-creation)
-3. [Workspace Setup](#workspace-setup)
-4. [Workspace Opening](#workspace-opening)
-5. [Workspace Listing](#workspace-listing)
-6. [Task Navigation](#task-navigation)
-7. [GitHub Integration](#github-integration)
-8. [Tmux Sessions](#tmux-sessions)
-9. [Repository Mapping](#repository-mapping)
-10. [Configuration](#configuration)
+2. [GitHub Integration](#github-integration)
+3. [Tmux Sessions](#tmux-sessions)
+4. [Repository Mapping](#repository-mapping)
+5. [Configuration](#configuration)
+
+The create, open, list and navigation operations were retired under pfeff/agent-os#356.
 
 ---
 
@@ -74,54 +71,13 @@ Contents are minimal by design:
 - **Git worktree(s)** (optional, one per `--repos` entry, branch `meta/NAME`)
 
 No CLAUDE.md, `.envrc`, `.claude/settings.json`, or tmuxp session is created.
-`--headline` defaults to `NAME` when omitted. Discovered by `/list-workspaces`
+`--headline` defaults to `NAME` when omitted. Discovered
 via the same unrestricted `DESIGN.md` scan (`list-tasks.sh`) used for every
 other workspace — no separate registration mechanism.
 
 ---
 
-## Task Creation
-
-Interactive workflow for creating task documentation in `docs/tasks/` directory.
-
-### Execution Modes
-
-#### Quick Mode (5 questions)
-- Task ID
-- Headline
-- Epic
-- Description (brief)
-- Priority (low/medium/high)
-
-**Use when**: Simple tasks, clear requirements, time-sensitive
-
-#### Progressive Mode (adaptive, 8-12 questions)
-Adds to quick mode:
-- Related tasks/dependencies
-- Context from existing docs
-- Estimated effort
-- Acceptance criteria
-
-**Use when**: Standard tasks with moderate complexity
-
-#### Full Mode (comprehensive, 15-20 questions)
-Adds to progressive mode:
-- Detailed requirements gathering
-- Milestone breakdown
-- Subtask identification
-- Risk assessment
-- Testing strategy
-
-**Use when**: Complex tasks requiring detailed planning
-
-#### Preset Modes
-- `bug`: Bug fix workflow (priority, reproduction, impact)
-- `feature`: Feature development (user stories, acceptance criteria)
-- `refactor`: Code improvement (scope, backward compatibility)
-- `docs`: Documentation (audience, scope, format)
-- `infrastructure`: Infrastructure work (impact, rollback plan)
-
-### GitHub Integration
+## GitHub Integration
 
 **Issue Pre-population**:
 ```bash
@@ -322,8 +278,7 @@ find ~/src/work -maxdepth 2 -type d -iname "<task-id>-*"
 
 **No Matches**:
 - Show search paths
-- Suggest running `/list-workspaces all`
-- Offer to create workspace
+- Suggest running `scripts/list-tasks.sh`
 
 ### Validation
 

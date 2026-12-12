@@ -4,7 +4,7 @@ Queries a GitHub project board, filters and ranks candidates, presents them for 
 
 ## Purpose
 
-Eliminates the context-switch to the browser when starting new work. Replaces manual board browsing with a terminal-native flow that feeds directly into `/create-workspace`.
+Eliminates the context-switch to the browser when starting new work. Replaces manual board browsing with a terminal-native flow that outputs the issue to work on.
 
 ## Execution Steps
 
@@ -144,9 +144,9 @@ Values come from:
 
 This ensures the board reflects work-in-progress immediately, without a separate browser visit.
 
-### 7. Output for Workspace Creation
+### 7. Output the Selected Issue
 
-Present the selected issue in a format ready for `/create-workspace`:
+Present the selected issue so the operator can start work on it:
 
 ```
 ## Selected Task
@@ -156,10 +156,10 @@ Present the selected issue in a format ready for `/create-workspace`:
 **Labels**: <labels>
 **Repository**: <content.repository>
 
-**Next step**: Run `/create-workspace` to set up a workspace for this task, or copy the issue reference above.
+**Next step**: Copy the issue reference above into the session that will do the work.
 ```
 
-The key output is the issue reference in `owner/repo#number` format, which is the input `/create-workspace` expects.
+The key output is the issue reference in `owner/repo#number` format.
 
 ## Error Handling
 

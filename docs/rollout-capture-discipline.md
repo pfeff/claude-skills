@@ -13,9 +13,10 @@ not the routing decisions themselves.
 ## The finish gate (DDD step 5b)
 
 The repo follows documentation-driven development: **documentation is updated
-alongside code, not after**, and the `/finish` workflow verifies it. Concretely,
-`/finish` **step 5b** verifies that every *affected doc* was updated before the PR
-is considered finishable; missing doc updates are flagged.
+alongside code, not after**, and PR review verifies it: every *affected doc* must
+be updated before the PR is considered finished; missing doc updates are flagged.
+(The `/finish` step 5b gate that used to check this was retired under
+pfeff/agent-os#356.)
 
 Applied to the agent-modernization rollout, the **affected docs** that the finish
 gate checks are:

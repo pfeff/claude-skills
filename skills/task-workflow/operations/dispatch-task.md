@@ -158,6 +158,6 @@ Return to caller:
 
 ## Integration Points
 
-- **Called by**: auto-advance (step 2a), sprint-review, self-improvement, finish, implement-feature, analyze-project
+- **Called by**: sprint-review, self-improvement, implement-feature, analyze-project
 - **Depends on**: Task tool (subagent_type: general-purpose)
 - **Reference**: See `references/subagent-dispatch.md` for the dispatch contract, prompt template structure, and result format spec

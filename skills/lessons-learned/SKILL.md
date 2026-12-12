@@ -180,7 +180,6 @@ Load operation details on-demand:
 
 - `/obsidian-notes` - Note conventions and frontmatter standards (required before writing)
 - `/analyze-project` - Parallel architecture analysis
-- `/create-task` - Interactive task definition
 - `/status` - Current workflow progress
 - `/claude-skills:compound` - Document solved problems as searchable solution docs (Phase 3d bridge target)
 - `/claude-skills:self-improvement` - Apply recommendations to skills

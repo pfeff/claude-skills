@@ -193,9 +193,9 @@ Values come from:
 - `status_field_id`: from `project-board-helper field Status`
 - `in_progress_option_id`: the "In Progress" option ID from the field output
 
-### 7. Output for Workspace Creation
+### 7. Output the Selected Issue
 
-Present the selected issue in a format ready for `/create-workspace`:
+Present the selected issue so the operator can start work on it:
 
 ```
 ## Selected Task
@@ -205,10 +205,10 @@ Present the selected issue in a format ready for `/create-workspace`:
 **Labels**: <labels>
 **Repository**: <repo>
 
-**Next step**: Run `/create-workspace` to set up a workspace for this task, or copy the issue reference above.
+**Next step**: Copy the issue reference above into the session that will do the work.
 ```
 
-The key output is the issue reference in `owner/repo#number` format, which is the input `/create-workspace` expects.
+The key output is the issue reference in `owner/repo#number` format.
 
 ## Error Handling
 

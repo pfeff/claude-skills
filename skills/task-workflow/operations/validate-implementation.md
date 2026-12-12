@@ -10,7 +10,7 @@ None — auto-detects test runner and linter from project config files in the cu
 
 ## Purpose
 
-Provides automated quality gates between task implementation and commit. Detects the project's test runner and linter from config files, executes both, and handles failures with a retry loop. This prevents broken code from being committed and supports safe auto-advance of task workflows.
+Provides automated quality gates between task implementation and commit. Detects the project's test runner and linter from config files, executes both, and handles failures with a retry loop. This prevents broken code from being committed.
 
 ## Execution Steps
 
@@ -158,7 +158,7 @@ validation_result = {
 }
 ```
 
-This result is consumed by auto-advance step 3.5 for stuck detection.
+Callers can use this result for stuck detection.
 
 #### 5c. Retries exhausted
 
