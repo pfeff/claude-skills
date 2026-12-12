@@ -35,9 +35,9 @@ Acceptance + Objective review), regardless of diff size:
    (`ct`, `tmux send-keys`) or that introduces `claude -p`/Agent
    SDK/`CronCreate`/`RemoteTrigger` scheduling on the supervision
    path.
-2. **Supervision doctrine** — `lN-lifecycle-doctrine`,
-   `l1-supervisor`/`l2-supervisor` role contracts,
-   `references/supervision.md` under `l1-supervise`/`l2-supervise`.
+2. **Supervision doctrine** — `lN-lifecycle-doctrine` or any supervision
+   role contract or launcher (the L1/L2 supervision stack was retired
+   under pfeff/agent-os#356; reintroducing one forces the full ladder).
 3. **Tick delivery** — `bin/ct`, cron-tickler registry entries,
    `operations/tick.md` / `operations/adjust-cadence.md`.
 4. **Review doctrine itself** — `lN-review-doctrine` SKILL.md,

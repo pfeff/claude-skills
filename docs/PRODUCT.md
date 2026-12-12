@@ -1,5 +1,7 @@
 # Agent-Coordinator: Product Brief
 
+> **Note (pfeff/agent-os#356):** task-workflow auto-advance and finish, goal-tree node dispatch, ralph-wiggum, `dispatch-container.sh` and the L1/L2 supervisor roles were retired. Rows below that cite them are history.
+
 ## Vision
 
 The operating system for autonomous software engineering — where agents manage agents, loops optimize loops, and humans operate at the altitude where they add the most value.
