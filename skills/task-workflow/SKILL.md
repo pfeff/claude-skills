@@ -228,7 +228,7 @@ Guided post-completion workflow: commit, PR, knowledge capture, metrics, close i
 
 **Implementation**: Load `operations/finish.md` for detailed steps.
 
-**Quick summary**: Detects workspace kind (`cursor-worktree` vs `task-workspace`). Checks task completion, auto-commits, creates PR, prompts for /claude-skills:compound and /claude-skills:lessons-learned, captures metrics, prints close instructions (`/delete-worktree` for Cursor-managed trees, `/close-workspace` for task workspaces). Each phase fails gracefully with manual fallback.
+**Quick summary**: Detects workspace kind (`cursor-worktree` vs `task-workspace`). Checks task completion, auto-commits, creates PR, runs /claude-skills:compound or /claude-skills:lessons-learned only when the session produced reusable knowledge (no routine prompts), captures metrics, prints close instructions (`/delete-worktree` for Cursor-managed trees, `/close-workspace` for task workspaces). Each phase fails gracefully with manual fallback.
 
 ### 13. Auto-Advance
 

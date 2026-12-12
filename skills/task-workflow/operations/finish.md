@@ -4,7 +4,7 @@ Guided post-completion workflow that automates mechanical steps and prompts for 
 
 ## Purpose
 
-Walks the user through the end-of-task sequence: commit, PR, knowledge capture, metrics, and close. Prevents skipped steps (especially knowledge capture) and enforces safe ordering (R9).
+Walks the user through the end-of-task sequence: commit, PR, knowledge capture, metrics, and close. Prevents skipped steps and enforces safe ordering (R9).
 
 ## Inputs
 
@@ -331,27 +331,9 @@ The dispatch result is checked in step 6.
 
 > **Synthesis discipline**: Lessons-learned and compound notes record claims about how systems behave. Apply `operations/falsification-check.md` before persisting any infra-state claim into the vault — the note will outlive the session and be retrieved by future agents.
 
-Prompt the user for each knowledge capture tool. These are optional but the user must consciously accept or decline — do not silently skip.
+Do not ask routine compound or retrospective questions. Material results (validation, review findings, unfinished work, deferred items) already live on the PR and issue; do not repeat them in a separate note.
 
-**5a. Compound (solution capture)**:
-
-```
-Would you like to capture a reusable solution from this work?
-1. Yes — run /claude-skills:compound
-2. No — skip
-```
-
-If yes, invoke `/claude-skills:compound` and wait for completion before continuing.
-
-**5b. Lessons Learned**:
-
-```
-Would you like to run a retrospective on this session?
-1. Yes — run /claude-skills:lessons-learned
-2. No — skip
-```
-
-If yes, invoke `/claude-skills:lessons-learned` and wait for completion before continuing.
+Capture reusable knowledge only when this session produced some — a solved problem likely to recur (`/claude-skills:compound`) or a lesson with a concrete recommendation (`/claude-skills:lessons-learned`) — and the user's request or existing authorization covers it. If capture would need a new approval, name it once in the summary as an optional follow-up instead of asking.
 
 **On failure of either**: Print manual instructions and continue:
 
@@ -552,9 +534,6 @@ Creating PR...
   ✓  https://github.com/pfeff/cursor-rules/pull/18
   Review chain dispatched (Standard: Change + Acceptance) via gh-pr-create Step 9
 
-Capture a reusable solution? (/compound)  → No
-Run a retrospective? (/lessons-learned)   → No
-
 Capturing metrics... ✓
 
 All done! To close this workspace, run from your control session:
@@ -582,9 +561,6 @@ Checking for uncommitted changes...
 Creating PR...
   ✓  https://github.com/pfeff/claude-skills/pull/99
   Review chain dispatched (Standard: Change + Acceptance) via gh-pr-create Step 9
-
-Capture a reusable solution? (/compound)  → No
-Run a retrospective? (/lessons-learned)   → No
 
 Capturing metrics... ✓
 

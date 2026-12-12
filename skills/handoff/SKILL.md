@@ -54,5 +54,5 @@ Both files are read at operation time. If either is missing, fail loud rather th
 
 - `references/schema.md` — the handoff document schema (frontmatter + sections)
 - `references/protocol.md` — discovery rule, when to hand off, staleness reconciliation
-- `task-workflow` `/finish`, `chief-of-staff` End-of-Session Capture — knowledge capture (Obsidian session-journal, metrics). Complementary, not the same surface: those are durable knowledge; a handoff is ephemeral session state.
+- `task-workflow` `/finish`, `chief-of-staff` End-of-Session Capture — knowledge capture (selective `compound`/`lessons-learned`, metrics; End-of-Session Capture writes a session journal). Complementary, not the same surface: those are durable knowledge; a handoff is ephemeral session state.
 - `goal-tree` `/resume-project` — tree-status rehydration from `CLAUDE.md` + `GOAL.md` + `coord`. `/handoff rehydrate` layers a narrative re-grounding on top.

@@ -4,6 +4,11 @@ All notable changes to the **task-workflow** skill will be documented in this fi
 
 ## [Unreleased]
 
+### Changed
+- `/finish` no longer asks whether to run `/claude-skills:compound` and `/claude-skills:lessons-learned` on every run. It captures reusable knowledge only when the session produced some and existing authorization covers it, and otherwise names it once as an optional follow-up.
+
+**Reasoning**: The two questions interrupted every finish, including sessions with nothing reusable to capture, and their material results already live on the PR and issue.
+
 ### Added
 - `scripts/detect-workspace-kind.sh` — classifies a path as `cursor-worktree`, `task-workspace`, `main-clone`, or `unknown`. Cursor-managed trees under `~/.cursor/worktrees/<repo>/<name>` are detected first so a repo `CLAUDE.md` is not mistaken for a task workspace. Main clones under `~/src/github/` are classified before `DESIGN.md`, so a clone that contains `DESIGN.md` stays `main-clone`. Cursor output uses `WORKTREE_REPO` (folder name), not `REPO`, to avoid colliding with `gh --repo`.
 - `/finish` runs in Cursor-managed worktrees without requiring `DESIGN.md`. Commit/PR/knowledge/metrics use the worktree as the repo; issue checkboxes and gap capture are skipped (no `dispatch_result.json` in the git root); close instructions print `/delete-worktree` instead of `/close-workspace`. `/finish` on a main clone under `~/src/github/` stops and points at the Cursor worktree.
